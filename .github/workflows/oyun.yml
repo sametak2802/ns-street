@@ -55,7 +55,39 @@ jobs:
       - name: 5 Yatay ekran
         run: sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' app/android/app/src/main/AndroidManifest.xml
       - name: 6 Tam ekran
-        run: sed -i 's#</style>#<item name="android:windowFullscreen">true</item></style>#g' app/android/app/src/main/res/values/styles.xml
+        run: |
+          sed -i 's#</style>#<item name="android:windowFullscreen">true</item><item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item></style>#g' app/android/app/src/main/res/values/styles.xml
+          cat > app/android/app/src/main/java/com/sametak/nsstreet/MainActivity.java <<'JAVA'
+          package com.sametak.nsstreet;
+
+          import android.graphics.Color;
+          import android.os.Bundle;
+          import android.view.View;
+          import android.view.WindowManager;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle b) {
+              super.onCreate(b);
+              getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+              getWindow().getDecorView().setBackgroundColor(Color.BLACK);
+              tamEkran();
+            }
+
+            @Override
+            public void onWindowFocusChanged(boolean f) {
+              super.onWindowFocusChanged(f);
+              if (f) tamEkran();
+            }
+
+            private void tamEkran() {
+              getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+            }
+          }
+          JAVA
       - name: 7 İkon
         run: |
           R=app/android/app/src/main/res
