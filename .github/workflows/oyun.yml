@@ -51,7 +51,7 @@ jobs:
       - name: 3 Oyun dosyalarını kopyala
         run: mkdir -p app/www && cp -r _zip/ns-street/. app/www/ && rm -f app/www/sw.js
       - name: 4 Android projesi oluştur
-        run: cd app && npx cap init "NS Street" com.sametak.nsstreet --web-dir www && npx cap add android
+        run: cd app && npx cap init "NS Yarış" com.sametak.nsstreet --web-dir www && npx cap add android
       - name: 5 Yatay ekran
         run: sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' app/android/app/src/main/AndroidManifest.xml
       - name: 6 Tam ekran
